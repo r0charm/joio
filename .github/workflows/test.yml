@@ -10,9 +10,9 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-      # The published package, installed as npx installs it: the tools beside sloplint, not inside it.
+      # The published package, installed as npx installs it: the tools beside joio, not inside it.
       - run: npm pack --pack-destination "$RUNNER_TEMP"
-      - run: cd "$RUNNER_TEMP" && echo '{}' > package.json && npm i ./rocharm-sloplint-*.tgz
+      - run: cd "$RUNNER_TEMP" && echo '{}' > package.json && npm i ./rocharm-joio-*.tgz
       - run: |
-          out=$("$RUNNER_TEMP/node_modules/.bin/sloplint" fixture --agent || true)
+          out=$("$RUNNER_TEMP/node_modules/.bin/joio" fixture --agent || true)
           grep -q 'TS2322' <<<"$out" && grep -q 'anti-slop(no-unsafe-dictionary-type)' <<<"$out"

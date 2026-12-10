@@ -1,11 +1,11 @@
 # Contributing
 
 ```bash
-git clone https://github.com/r0charm/sloplint.git
-cd sloplint
+git clone https://github.com/r0charm/joio.git
+cd joio
 npm install
 npm test
-npm link   # optional: use your checkout as `sloplint`
+npm link   # optional: use your checkout as `joio`
 ```
 
 ## Add a tool
@@ -16,7 +16,7 @@ npm link   # optional: use your checkout as `sloplint`
    - `commands(ctx)`: list of `{ bin, args, env?, label?, files? }`, empty when the tool does not apply. `files` maps a path to its text, written just before the run and removed after.
    - `skip`: why it was skipped, when `commands` is empty.
    - `status(code)`: maps the tool's exit code to 0, 1 or 2.
-3. Register it in `TOOLS` in `bin/sloplint.mjs`.
+3. Register it in `TOOLS` in `bin/joio.mjs`.
 4. Give the fixture something it must flag, and check it in `fixture/test.mjs`.
 
 ## Releases

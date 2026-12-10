@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// sloplint [path] [--tests] [--agent] [--only <tool> [tool options]]
+// joio [path] [--tests] [--agent] [--only <tool> [tool options]]
 // Runs each tool in tools/ over a project and prints each tool's own output, untouched, under a one-line header.
 // Nothing is installed in the project; its dependencies must be installed (type-aware rules read its types).
 // Exit code: the worst across tools (0 clean, 1 findings, 2 setup error).
@@ -13,7 +13,7 @@ import tsc from "../tools/tsc.mjs";
 
 const TOOLS = [tsc, oxlint];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const USAGE = `usage: sloplint [path] [--tests] [--agent] [--only <tool> [tool options]]\ntools: ${TOOLS.map((t) => t.name).join(", ")}`;
+const USAGE = `usage: joio [path] [--tests] [--agent] [--only <tool> [tool options]]\ntools: ${TOOLS.map((t) => t.name).join(", ")}`;
 const fail = (message) => {
   console.error(message);
   process.exit(2);

@@ -1,5 +1,5 @@
 {
-  "name": "@rocharm/sloplint",
+  "name": "@rocharm/joio",
   "version": "0.5.2",
   "description": "Audit a TypeScript repo with tsc and strict, anti-slop oxlint rules, without installing anything in it.",
   "keywords": [
@@ -11,12 +11,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/r0charm/sloplint.git"
+    "url": "git+https://github.com/r0charm/joio.git"
   },
   "license": "MIT",
   "type": "module",
   "bin": {
-    "sloplint": "bin/sloplint.mjs"
+    "joio": "bin/joio.mjs"
   },
   "files": [
     "bin",

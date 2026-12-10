@@ -1,4 +1,4 @@
-// Canary: runs the sloplint CLI against a deliberately sloppy project.
+// Canary: runs the joio CLI against a deliberately sloppy project.
 // Fails when a tool update drops or renames a rule, or the runner stops wiring its tools together.
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const cli = join(here, "..", "bin", "sloplint.mjs");
+const cli = join(here, "..", "bin", "joio.mjs");
 
 let failed = 0;
 const check = (name, ok, detail = "") => {
@@ -14,14 +14,14 @@ const check = (name, ok, detail = "") => {
   if (!ok) failed++;
 };
 
-const sloplint = (...args) => spawnSync("node", [cli, here, ...args], { encoding: "utf8" });
+const joio = (...args) => spawnSync("node", [cli, here, ...args], { encoding: "utf8" });
 
-const all = sloplint();
+const all = joio();
 check("a full run exits 1 on findings", all.status === 1, `status ${all.status}: ${all.stderr}`);
 check("a full run heads each tool's output", /^== tsc .*==$/m.test(all.stdout) && /^== oxlint ==$/m.test(all.stdout), all.stdout.slice(0, 300));
-check("tool options without --only are refused", sloplint("-f", "json").status === 2);
+check("tool options without --only are refused", joio("-f", "json").status === 2);
 
-const types = sloplint("--only", "tsc");
+const types = joio("--only", "tsc");
 check("tsc reports the type error", types.status === 1 && /type-error\.ts.*TS2322/.test(types.stdout), types.stdout);
 
 // A monorepo: no root project, a base with a ${configDir} include, a solution file, a reference never built, a package with no include.
@@ -33,18 +33,18 @@ check("tsc runs each package, not the base or the solution file",
 check("tsc resolves paths from the project's folder", /packages\/c\/src\/index\.ts.*TS2322/.test(mono.stdout) && !/TS18003|TS5\d{3}/.test(mono.stdout), mono.stdout);
 check("tsc finds the project's types entries, @types or a package's", !/TS2688|TS2304/.test(mono.stdout), mono.stdout);
 check("tsc checks a reference from its source", /packages\/b\/src\/index\.ts.*TS2322/.test(mono.stdout) && !/TS6305/.test(mono.stdout), mono.stdout);
-const written = readdirSync(join(here, "monorepo"), { recursive: true }).filter((f) => /dist|tsbuildinfo|\.sloplint-/.test(f));
+const written = readdirSync(join(here, "monorepo"), { recursive: true }).filter((f) => /dist|tsbuildinfo|\.joio-/.test(f));
 check("tsc writes nothing in the project", written.length === 0, written.join(", "));
 const none = spawnSync("node", [cli, join(here, "monorepo", "packages", "a", "src"), "--only", "tsc"], { encoding: "utf8" });
 check("no tsconfig.json says tsc was skipped", none.status === 0 && /^== tsc: skipped/m.test(none.stdout), none.stdout);
 
 const plain = all.stdout.replace(/\x1b\[[0-9;]*m/g, "");
 check("oxlint defaults to stylish, grouped by file", /^\S*sloppy\.ts\n\s+\d+:\d+\s+error\s/m.test(plain), plain.slice(-300));
-const agent = sloplint("--agent");
+const agent = joio("--agent");
 check("--agent gives one line per finding with its help",
   /^src\/sloppy\.ts:\d+:\d+: error .*help: /m.test(agent.stdout) && /type-error\.ts\(\d+,\d+\): error TS2322/.test(agent.stdout), agent.stdout.slice(0, 300));
 
-const run = sloplint("--only", "oxlint", "-f", "json");
+const run = joio("--only", "oxlint", "-f", "json");
 check("oxlint exits 1 on findings", run.status === 1, `status ${run.status}: ${run.stderr}`);
 
 const expected = [
@@ -61,7 +61,7 @@ for (const r of ["anti-slop(require-safety-comment-for-type-assertion)", "anti-s
 check("only the fixture source is linted", diagnostics.every((d) => d.filename.startsWith("src/")), [...new Set(diagnostics.map((d) => d.filename))].join(", "));
 
 check("test folders are skipped", !diagnostics.some((d) => d.filename.includes("/tests/")));
-const tests = sloplint("--tests", "--only", "oxlint", "-f", "json");
+const tests = joio("--tests", "--only", "oxlint", "-f", "json");
 check("--tests lints them", tests.stdout.startsWith("{") && JSON.parse(tests.stdout).diagnostics.some((d) => d.filename === "src/tests/helper.ts"));
 
 const pkg = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8")).version;
