@@ -75,7 +75,7 @@ export default {
     const pinned = pkgDir("typescript");
     return projects(target).map((file, i) => {
       const { pkg, own } = typescript(dirname(file), target, pinned);
-      const config = join(dirname(file), `.tsaudit-${process.pid}-${i}.tsconfig.json`);
+      const config = join(dirname(file), `.sloplint-${process.pid}-${i}.tsconfig.json`);
       // rootDir at the filesystem root: with emit off it only guards file placement, and references now pull in sibling sources.
       const compilerOptions = { noEmit: true, composite: false, incremental: false, emitDeclarationOnly: false, rootDir: parse(file).root };
       return {

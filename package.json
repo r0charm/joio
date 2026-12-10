@@ -1,5 +1,5 @@
 {
-  "name": "@rocharm/tsaudit",
+  "name": "@rocharm/sloplint",
   "version": "0.5.2",
   "description": "Audit a TypeScript repo with tsc and strict, anti-slop oxlint rules, without installing anything in it.",
   "keywords": [
@@ -11,12 +11,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/r0charm/tsaudit.git"
+    "url": "git+https://github.com/r0charm/sloplint.git"
   },
   "license": "MIT",
   "type": "module",
   "bin": {
-    "tsaudit": "bin/tsaudit.mjs"
+    "sloplint": "bin/sloplint.mjs"
   },
   "files": [
     "bin",

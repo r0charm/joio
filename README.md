@@ -1,11 +1,11 @@
-# tsaudit
+# sloplint
 
-[![checks](https://img.shields.io/github/actions/workflow/status/r0charm/tsaudit/test.yml?branch=main&label=checks)](https://github.com/r0charm/tsaudit/actions/workflows/test.yml) [![npm](https://img.shields.io/npm/v/@rocharm/tsaudit)](https://www.npmjs.com/package/@rocharm/tsaudit) [![node](https://img.shields.io/node/v/@rocharm/tsaudit)](package.json) [![license](https://img.shields.io/github/license/r0charm/tsaudit)](LICENSE)
+[![checks](https://img.shields.io/github/actions/workflow/status/r0charm/sloplint/test.yml?branch=main&label=checks)](https://github.com/r0charm/sloplint/actions/workflows/test.yml) [![npm](https://img.shields.io/npm/v/@rocharm/sloplint)](https://www.npmjs.com/package/@rocharm/sloplint) [![node](https://img.shields.io/node/v/@rocharm/sloplint)](package.json) [![license](https://img.shields.io/github/license/r0charm/sloplint)](LICENSE)
 
 Audit any TypeScript repo against strict type-safety and anti-AI-slop rules with one command, without adding config or dependencies to it.
 
 ```bash
-npx @rocharm/tsaudit .
+npx @rocharm/sloplint .
 ```
 
 - **Zero setup**: nothing is installed in or written to the audited repo.
@@ -20,7 +20,7 @@ Requires Node 22.13+, and the audited repo's dependencies installed (type-aware 
 Run it with `npx` as above, or install it globally:
 
 ```bash
-npm i -g @rocharm/tsaudit
+npm i -g @rocharm/sloplint
 ```
 
 From a clone (to edit the rules): see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -28,7 +28,7 @@ From a clone (to edit the rules): see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Usage
 
 ```
-tsaudit [path] [--tests] [--agent] [--only <tool> [tool options]]
+sloplint [path] [--tests] [--agent] [--only <tool> [tool options]]
 ```
 
 | Option | Effect |
@@ -52,7 +52,7 @@ The worst code across tools wins, so it works as a CI gate:
 
 ```yaml
 - run: npm ci
-- run: npx @rocharm/tsaudit .
+- run: npx @rocharm/sloplint .
 ```
 
 ## Output

@@ -1,5 +1,5 @@
 // Builds the anti-slop plugin to JavaScript in build/: Node will not strip types from a .ts file under node_modules,
-// which is where an installed tsaudit lives. Runs on `npm install` in a checkout and before `npm pack`/`npm publish`.
+// which is where an installed sloplint lives. Runs on `npm install` in a checkout and before `npm pack`/`npm publish`.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join, relative } from "node:path";
