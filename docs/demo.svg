@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="268" viewBox="0 0 920 268" role="img" aria-label="slopdash --agent output">
+  <rect width="920" height="268" rx="12" fill="#14181f"/>
+  <circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+    <text x="20" y="58" fill="#e6edf3"><tspan fill="#7ee787">$</tspan> npx @rocharm/slopdash . --agent</text>
+    <text x="20" y="88" fill="#8b949e">== tsc (tsconfig.json) ==</text>
+    <text x="20" y="110" fill="#e6edf3">src/type-error.ts(2,14): <tspan fill="#ff7b72">error TS2322:</tspan> Type 'string' is not assignable to type 'number'.</text>
+    <text x="20" y="140" fill="#8b949e">== oxlint ==</text>
+    <text x="20" y="162" fill="#e6edf3">src/sloppy.ts:13:12: <tspan fill="#ff7b72">error</tspan> typescript(no-explicit-any): Unexpected `any`. <tspan fill="#d2a8ff">help: use `unknown`</tspan></text>
+    <text x="20" y="184" fill="#e6edf3">src/sloppy.ts:14:10: <tspan fill="#ff7b72">error</tspan> typescript(no-non-null-assertion): Forbidden non-null assertion. <tspan fill="#d2a8ff">help: use `?.`</tspan></text>
+    <text x="20" y="206" fill="#e6edf3">src/sloppy.ts:28:24: <tspan fill="#ff7b72">error</tspan> anti-slop(no-unsafe-dictionary-type): This dictionary's unknown value type…</text>
+    <text x="20" y="228" fill="#8b949e">…</text>
+  </g>
+</svg>
