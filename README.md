@@ -66,7 +66,7 @@ Each tool prints its own output, unchanged, under a `== tool ==` header. The exi
 
 `--agent` (see the image above) prints one `file:line:col: error rule: message help: fix` line per finding, so a coding agent can read and fix each one.
 
-For a file instead, `--report findings.md` also writes the findings as a checklist grouped by file, each with its source line and fix hint:
+For a file instead, `--report findings.md` also writes the findings as a checklist grouped by file, each with its source line and fix hint, under a summary of counts by rule and by file:
 
 ```md
 ## src/sloppy.ts

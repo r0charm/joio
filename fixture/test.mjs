@@ -5,6 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse, summarize } from "../tools/findings.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cli = join(here, "..", "bin", "slopdash.mjs");
@@ -50,6 +51,14 @@ const reported = slopdash("--report", reportPath);
 const report = readFileSync(reportPath, "utf8");
 check("--report writes a checklist grouped by file, with source and fix hint",
   reported.status === 1 && /^## src\/sloppy\.ts$/m.test(report) && /^- \[ \] `13:12` \*\*typescript\(no-explicit-any\)\*\*/m.test(report) && /code: `const x: any = data;`/.test(report) && /fix: Use `unknown`/.test(report), report.slice(0, 300));
+
+const found = parse(spawnSync("node", [cli, here, "--agent"], { encoding: "utf8" }).stdout);
+const sum = summarize(found);
+check("findings are parsed from both tools, with every field",
+  found.length === 15 && found.every((f) => f.file !== "" && f.line > 0 && f.col > 0 && f.level === "error" && f.rule !== "" && f.message !== "") && found.some((f) => f.rule === "tsc(TS2322)" && f.help === undefined) && found.some((f) => f.rule === "typescript(no-explicit-any)" && /Use `unknown`/.test(f.help ?? "")), String(found.length));
+check("findings are counted by rule and by file",
+  sum.total === 15 && sum.rules[0].join() === "tsc(TS2322),3" && sum.files[0].join() === "src/sloppy.ts,12" && sum.files.length === 4, JSON.stringify(sum.rules[0]));
+check("--report opens with a summary of rules and files", /^## Summary$/m.test(report) && /^\| tsc\(TS2322\) \| 3 \|$/m.test(report) && /^\| src\/sloppy\.ts \| 12 \|$/m.test(report), report.slice(0, 300));
 
 const plainReport = join(dirname(reportPath), "plain.md");
 const split = slopdash("--report", plainReport);

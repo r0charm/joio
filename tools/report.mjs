@@ -2,17 +2,19 @@
 // Each finding carries its location, rule, message, fix hint and the source line, so the agent needs no second lookup.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse, summarize } from "./findings.mjs";
 
-const TSC = /^(.+?)\((\d+),(\d+)\): (error|warning) (TS\d+): (.*)$/;
-const OXLINT = /^(.+?):(\d+):(\d+): (error|warning) (\S+?): (.*?)(?: help: (.*))?$/;
-
-export const parse = (text) =>
-  text.split("\n").flatMap((line) => {
-    const t = TSC.exec(line);
-    if (t) return [{ file: t[1], line: +t[2], col: +t[3], level: t[4], rule: `tsc(${t[5]})`, message: t[6] }];
-    const o = OXLINT.exec(line);
-    return o ? [{ file: o[1], line: +o[2], col: +o[3], level: o[4], rule: o[5], message: o[6], help: o[7] }] : [];
-  });
+const LIMIT = 10;
+// A count table, capped: the rows past the limit collapse into one line, so a large repo's summary stays short.
+const table = (head, rows) => {
+  // One row over the limit is shown as it is: "… 1 more" would not be shorter.
+  const cut = rows.length > LIMIT + 1 ? LIMIT : rows.length;
+  const shown = rows.slice(0, cut);
+  const rest = rows.slice(cut);
+  const out = [`| ${head} | Count |`, "| --- | --- |", ...shown.map(([name, n]) => `| ${name} | ${n} |`)];
+  if (rest.length > 0) out.push(`| … ${rest.length} more | ${rest.reduce((sum, [, n]) => sum + n, 0)} |`);
+  return out;
+};
 
 const sourceLine = (target, file, n) => {
   const path = join(target, file);
@@ -27,6 +29,10 @@ export const toMarkdown = (text, target) => {
     "",
     findings.length === 0 ? "No findings." : `${findings.length} findings in ${byFile.size} files. Fix each one, then rerun \`slopdash . --report <file>\` until there are none.`,
   ];
+  if (findings.length > 0) {
+    const { rules, files } = summarize(findings);
+    out.push("", "## Summary", "", ...table("Rule", rules), "", ...table("File", files));
+  }
   for (const [file, list] of [...byFile].sort(([a], [b]) => a.localeCompare(b))) {
     out.push("", `## ${file}`, "");
     for (const f of list.sort((a, b) => a.line - b.line || a.col - b.col)) {
