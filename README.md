@@ -58,6 +58,16 @@ The worst code across tools wins, so it works as a CI gate:
 - run: npx @rocharm/slopdash .
 ```
 
+### Auto-fixes
+
+slopdash never edits your repo. oxlint can, if you pass its flags through `--only`:
+
+```bash
+slopdash . --only oxlint --fix-suggestions
+```
+
+Use it on a clean branch and read the diff. The strict rules here rarely have a safe fix, and the suggestions change behavior: a placeholder `throw` in an incomplete `switch`, `void` on a floating promise, `||` turned into `??`. `--fix` alone applies only the safe ones, which are few. `tsc` has no fixes.
+
 ## Output
 
 Each tool prints its own output, unchanged, under a `== tool ==` header. The exit code is non-zero when anything is found.
